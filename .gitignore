@@ -1,2 +1,3 @@
-# Ignroe book data
+# Ignore book data
 /books
+__pycache__
