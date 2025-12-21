@@ -13,9 +13,6 @@ def num_chars(book_text):
 
     return res
 
-def sorter(dic):
-    return dic["num"]
-
 def sorted_char_count(char_counts):
     sorted_char_counts = []
     char_nums = dict()
@@ -25,10 +22,9 @@ def sorted_char_count(char_counts):
             char_nums["char"] = char
             char_nums["num"] = char_counts[char]
             sorted_char_counts.append(char_nums)
-            #char_nums.clear()
             char_nums = dict()
 
 
-    sorted_char_counts.sort(reverse = True, key = sorter)
+    sorted_char_counts.sort(reverse = True, key = lambda d: d["num"])
     return sorted_char_counts
     
