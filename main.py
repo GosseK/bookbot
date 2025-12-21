@@ -1,27 +1,29 @@
 import sys
 from stats import wc, num_chars, sorted_char_count
 
-def get_book_text(file):
-    with open(file) as f:
+def get_book_text(filepath):
+    with open(filepath) as f:
         return f.read()
 
 def main():
     if len(sys.argv) != 2:
         print("Usage: python3 main.py <path_to_book>")
         sys.exit(1)
-    else:
-        book = sys.argv[1]
+
+    book = sys.argv[1]
+    text = get_book_text(book)
 
     print("============ BOOKBOT ============")
     print(f"Analyzing book found at {book}...")
     print("----------- Word Count ----------")
-    print (f"Found {wc(get_book_text(book))} total words.")
+    print (f"Found {wc(text)} total words")
     print("----------- Character Count ----------")
-    char_counts = num_chars(get_book_text(book))
+    char_counts = num_chars(text)
     
     for x in sorted_char_count(char_counts):
-        print(f"{x["char"]}: {x["num"]}")
+        print(f"{x['char']}: {x['num']}")
 
     print("============= END ===============")
 
-main()
+if __name__ == "__main__":
+    main()
