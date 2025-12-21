@@ -25,7 +25,7 @@ def sorted_char_count(char_counts):
             char_nums["char"] = char
             char_nums["num"] = char_counts[char]
             sorted_char_counts.append(char_nums)
-            char_num.clear()
+            char_nums.clear()
 
 
     sorted_char_counts.sort(reverse = True, key = sorter)
